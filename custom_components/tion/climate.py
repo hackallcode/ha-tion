@@ -33,7 +33,7 @@ class TionClimate(TionEntity, ClimateEntity):
     """A Tion breezer as a climate entity."""
 
     _attr_name = None  # use the device name
-    _attr_temperature_unit = UnitOfTemperature.CELSIUS
+    _attr_native_temperature_unit = UnitOfTemperature.CELSIUS
     _attr_target_temperature_step = 1
     _attr_fan_modes = [FAN_AUTO, *FAN_SPEEDS]
 
@@ -80,11 +80,11 @@ class TionClimate(TionEntity, ClimateEntity):
         return features
 
     @property
-    def current_temperature(self) -> float | None:
+    def native_current_temperature(self) -> float | None:
         return self._d.get("t_out")
 
     @property
-    def target_temperature(self) -> float | None:
+    def native_target_temperature(self) -> float | None:
         return self._d.get("t_set")
 
     @property

@@ -11,8 +11,8 @@ from homeassistant.components.number import (
     NumberMode,
 )
 from homeassistant.const import (
-    CONCENTRATION_PARTS_PER_MILLION,
     EntityCategory,
+    UnitOfRatio,
     UnitOfTemperature,
 )
 from homeassistant.core import HomeAssistant
@@ -70,7 +70,7 @@ MAGICAIR_NUMBERS: tuple[TionNumberDescription, ...] = (
         key="target_co2",
         translation_key="target_co2",
         device_class=NumberDeviceClass.CO2,
-        native_unit_of_measurement=CONCENTRATION_PARTS_PER_MILLION,
+        native_unit_of_measurement=UnitOfRatio.PARTS_PER_MILLION,
         native_min_value=500,
         native_max_value=1500,
         native_step=50,
